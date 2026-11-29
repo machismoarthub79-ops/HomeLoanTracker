@@ -10,13 +10,14 @@ export function renderInputs(ctx) {
   const cur = loan.details.currency || 'INR';
 
   const setNum = (key) => (e) => {
-    const n = toNumber(e.target.value);
-    if (!Number.isFinite(n)) { e.target.value = inp[key]; return; }
+    const n = e.target.value.trim() === '' ? 0 : toNumber(e.target.value); // blank = 0
+    if (!Number.isFinite(n)) { e.target.value = inp[key] || ''; return; }
     ctx.commit((l) => { l.inputs[key] = n; });
   };
 
   const numInput = (key, attrs = {}) => h('input', {
-    type: 'number', class: 'input num editable', step: 'any', value: inp[key], onchange: setNum(key), ...attrs,
+    type: 'number', class: 'input num editable', step: 'any', placeholder: '0',
+    value: inp[key] === 0 && key !== 'emiDay' ? '' : inp[key], onchange: setNum(key), ...attrs,
   });
 
   const startInput = h('input', {

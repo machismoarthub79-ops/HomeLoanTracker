@@ -26,9 +26,9 @@ export function defaultInputs() {
   const t = todayISO();
   return {
     startDate: `${t.slice(0, 8)}01`,
-    balance: 1000000,
-    apr: 8,
-    emi: 10000,
+    balance: 0,
+    apr: 0,
+    emi: 0,
     emiDay: 10,
     dayBasis: 365,
   };
@@ -49,32 +49,9 @@ export function newLoan(name = 'New Loan') {
   };
 }
 
-/** Example loan – same numbers as the original workbook's May example. */
-export function sampleLoan() {
-  const loan = newLoan('Home Loan (example)');
-  loan.details = {
-    ...emptyDetails(),
-    lender: 'My Bank',
-    product: 'Home Loan',
-    currency: 'INR',
-    loanTermMonths: 360,
-    remainingTenureMonths: 288,
-    sanctionedAmount: 2400000,
-    statementOutstanding: 1337928.85,
-    notes: 'Example data – edit or delete this loan.',
-  };
-  loan.inputs = { startDate: '2026-05-01', balance: 1278112.85, apr: 8, emi: 17600, emiDay: 10, dayBasis: 365 };
-  loan.extras = [
-    { id: uid(), date: '2026-05-17', amount: 13000, note: 'Extra 1' },
-    { id: uid(), date: '2026-05-18', amount: 7000, note: 'Extra 2' },
-  ];
-  loan.rateChanges = [{ id: uid(), date: '2026-10-15', apr: 8.25, note: 'Rate revised from 8.00%' }];
-  return loan;
-}
-
+/** A fresh install starts empty: no loans until the user adds one (or restores from the cloud). */
 export function initialState() {
-  const loan = sampleLoan();
-  return { version: STATE_VERSION, loans: [loan], activeLoanId: loan.id, settings: { autoLockMinutes: 15 } };
+  return { version: STATE_VERSION, loans: [], activeLoanId: null, settings: { autoLockMinutes: 15 } };
 }
 
 function num(v, fallback) {

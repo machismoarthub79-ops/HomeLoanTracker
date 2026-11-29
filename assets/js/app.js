@@ -82,7 +82,7 @@ function showSetup() {
   root.replaceChildren(gateCard('Set up access',
     h('p', { class: 'muted' }, 'Your data is encrypted with this PIN and stored only in this browser. If you forget it, the data cannot be recovered.'),
     form,
-    h('details', { class: 'gate-more' },
+    h('details', { class: 'gate-more', open: true },
       h('summary', {}, 'Already use this on another device?'),
       h('p', { class: 'muted' }, 'Sign in with Google to download your encrypted cloud copy, then enter the PIN you used there.'),
       h('button', { class: 'btn btn-block', type: 'button', onclick: restoreFromCloud }, 'Restore from cloud (Google)')),
@@ -278,7 +278,7 @@ function renderMain() {
   if (!loan && !tab.noLoan) {
     content = h('section', { class: 'card empty' },
       h('h2', {}, 'No loans yet'),
-      h('p', { class: 'muted' }, 'Add a loan to start tracking.'),
+      h('p', { class: 'muted' }, 'Add your first loan to start tracking. Data is stored encrypted in this browser only. To load loans from another device, use Menu → Sign in with Google (cloud sync).'),
       h('button', { class: 'btn btn-primary', onclick: addLoan }, '+ New loan'));
   } else {
     content = tab.render(makeCtx(loan));
@@ -628,7 +628,9 @@ async function reconcile(local, attempt = 0) {
 
 async function reconcileOnce(local) {
   const remote = await cloud.pull();
-  const action = decideSync(local?.ts || 0, remote?.ts, cloud.getLastTs());
+  let action = decideSync(local?.ts || 0, remote?.ts, cloud.getLastTs());
+  // A brand-new, empty install that has never synced should simply take the cloud copy.
+  if (action === 'conflict' && !cloud.getLastTs() && state && state.loans.length === 0) action = 'pull';
   if (action === 'push') { await cloud.push(local, remote?.ts); cloud.setLastTs(local.ts); return 'synced'; }
   if (action === 'pull') return (await applyRemote(remote)) ? 'pulled' : 'skipped';
   if (action === 'conflict') return resolveConflict(local, remote);
