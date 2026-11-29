@@ -24,8 +24,5 @@ export function renderHowTo() {
       h('li', {}, 'Data is per browser/device. Use ', h('em', {}, 'Menu → Export backup'), ' to download an encrypted backup file, and ', h('em', {}, 'Import backup'), ' to restore it on another device.'),
       h('li', {}, 'Optional cloud sync: ', h('em', {}, 'Menu → Sign in with Google'), ' stores only the encrypted blob in your private Firebase space so other devices can restore it (setup screen → Restore from cloud). If both devices changed, you choose which version to keep.'),
       h('li', {}, 'If you forget the PIN, the data cannot be recovered – only reset. Keep a backup.'),
-      h('li', {}, 'The app locks automatically after 15 minutes of inactivity, or via ', h('em', {}, 'Menu → Lock'), '.')),
-
-    h('h3', { class: 'section-title' }, 'Example check'),
-    h('p', {}, 'The example loan (balance 12,78,112.85 at 8%, EMI 17,600 on the 10th, extras of 13,000 on 17-May-2026 and 7,000 on 18-May-2026) gives interest of 8,535.08 for 01-May-2026 → 01-Jun-2026 – the same as the original workbook.'));
+      h('li', {}, 'The app locks automatically after 15 minutes of inactivity, or via ', h('em', {}, 'Menu → Lock'), '.')));
 }
